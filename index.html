@@ -6,17 +6,22 @@
 <title>Stride Accelerators — Coming Soon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0E1712;
-    --bg-soft: #131F19;
-    --text: #EDEFEA;
-    --text-dim: #9AA79E;
-    --accent: #FF6B4A;
-    --accent-dim: #C9714F;
-    --gold: #FFC24B;
-    --line: rgba(237, 239, 234, 0.12);
+    /* MedStride design tokens */
+    --brand-primary: #003E8C;   /* Congress Blue */
+    --brand-accent:  #01C5C1;   /* Deep Aqua */
+    --text-primary:  #181717;   /* Carbon Black */
+    --text-secondary:#52647D;
+    --text-muted:    #6B7D96;
+    --canvas:        #F6F8FB;
+    --surface:       #FFFFFF;
+    --supportive:    #E0EEF6;   /* Iceberg Blue */
+    --border:        #D6E0EB;
+
+    --radius-card: 12px;
+    --radius-control: 8px;
   }
 
   * { box-sizing: border-box; }
@@ -27,47 +32,43 @@
   }
 
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
+    background: var(--canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', Arial, sans-serif; /* Google Sans fallback stack */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    overflow-x: hidden;
+    padding: 32px 16px;
     position: relative;
-    padding: 24px;
+    overflow-x: hidden;
   }
 
-  /* Ambient path field in the background */
-  .path-field {
+  /* Ambient stride-path pattern: a walked route with a moving marker,
+     representing forward motion / momentum. */
+  .field {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     z-index: 0;
-    opacity: 0.55;
+    opacity: 0.6;
   }
 
-  .path-field path {
+  .field path {
     fill: none;
-    stroke: var(--line);
+    stroke: var(--border);
     stroke-width: 1.5;
     stroke-dasharray: 2 14;
     stroke-linecap: round;
   }
 
-  .path-field .stride-marker {
-    fill: var(--accent);
-    filter: drop-shadow(0 0 6px rgba(255,107,74,0.6));
-  }
-
-  .path-field .stride-line {
-    stroke: var(--accent);
+  .field .stride-line {
+    stroke: var(--brand-accent);
     stroke-width: 2;
     stroke-dasharray: 6 10;
-    opacity: 0.9;
+    opacity: 0.85;
     animation: dash-move 3.2s linear infinite;
   }
 
@@ -75,95 +76,118 @@
     to { stroke-dashoffset: -160; }
   }
 
-  @keyframes marker-travel {
-    from { offset-distance: 0%; }
-    to { offset-distance: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    .stride-line { animation: none !important; }
   }
 
-  .content {
+  .card {
     position: relative;
     z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 56px 48px;
+    max-width: 560px;
+    width: 100%;
     text-align: center;
-    max-width: 640px;
+    box-shadow: 0 8px 24px rgba(16,24,43,0.08);
   }
 
   .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin: 0 0 22px;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    background: var(--supportive);
+    border-radius: 999px; /* status-pill token: fully rounded */
+    padding: 6px 14px;
+    margin: 0 0 28px;
   }
 
-  .eyebrow::before,
-  .eyebrow::after {
-    content: '';
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-accent);
     display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: var(--gold);
-    opacity: 0.6;
   }
 
-  h1 {
-    font-family: 'Sora', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.6rem, 7vw, 4.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: 0 0 18px;
+  .wordmark {
+    font-family: 'Cairo', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    line-height: 1.05;
   }
 
-  h1 span {
-    color: var(--accent);
-  }
+  .wordmark .med { color: var(--text-primary); }
+  .wordmark .stride { color: var(--brand-accent); }
 
-  .status {
-    font-family: 'Sora', sans-serif;
-    font-weight: 600;
-    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-    color: var(--text-dim);
-    margin: 0;
+  .tagline {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 32px;
     letter-spacing: 0.01em;
   }
 
-  .status strong {
-    color: var(--text);
+  .status {
+    font-family: 'Cairo', Arial, sans-serif;
     font-weight: 600;
+    font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .status strong {
+    color: var(--brand-primary);
+    font-weight: 700;
+  }
+
+  .rule {
+    width: 48px;
+    height: 3px;
+    background: var(--brand-accent);
+    border-radius: 999px;
+    margin: 24px auto;
   }
 
   footer {
     position: relative;
     z-index: 1;
-    margin-top: 56px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--text-dim);
-    opacity: 0.7;
-    text-transform: uppercase;
+    margin-top: 32px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-align: center;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .stride-line, .stride-marker { animation: none !important; }
+  @media (max-width: 480px) {
+    .card { padding: 40px 28px; }
   }
 </style>
+
+<!-- (Reduced-motion handling for .stride-line lives in the field styles above.) -->
 </head>
 <body>
 
-  <svg class="path-field" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="field" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path d="M -50 650 C 200 550, 350 720, 600 600 S 950 420, 1250 480" />
     <path class="stride-line" d="M -50 650 C 200 550, 350 720, 600 600 S 950 420, 1250 480" />
     <path d="M -50 180 C 250 260, 450 60, 700 160 S 1000 260, 1250 140" />
   </svg>
 
-  <main class="content">
-    <p class="eyebrow">New Business · Launching Soon</p>
-    <h1>Stride<span>&nbsp;Accelerators</span></h1>
+  <main class="card">
+    <p class="eyebrow"><span class="dot"></span>Launching soon</p>
+    <h1 class="wordmark"><span class="stride">Stride</span> <span class="med">Accelerators</span></h1>
+    <div class="rule"></div>
     <p class="status">We're <strong>under construction</strong>. Coming soon.</p>
   </main>
 
